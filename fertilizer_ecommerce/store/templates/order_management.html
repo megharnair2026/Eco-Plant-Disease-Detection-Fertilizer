@@ -29,7 +29,7 @@
             <td>{{ order.status }}</td>
             <td>{{ order.date_ordered }}</td>
             <td>
-                {% if order.status != "Canceled" and order.status != "Delivered" %}
+                {% if order.status|lower != "canceled"|lower and order.status|lower != "delivered"|lower %}
                 <form action="{% url 'update_order_status' order.id %}" method="post">
                     {% csrf_token %}
                     <select name="status" required>
